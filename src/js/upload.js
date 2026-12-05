@@ -1,4 +1,9 @@
-import { isAlbumConfigured, MAX_FILE_SIZE, MAX_FILES, uploadAlbumFile } from './album.js';
+import {
+  getMaxFileSize,
+  isAlbumConfigured,
+  MAX_FILES,
+  uploadAlbumFile
+} from './album.js';
 
 const acceptedTypes = new Set([
   'image/jpeg',
@@ -167,8 +172,10 @@ const mountUpload = () => {
         invalid.push(`${file.name}: o arquivo está vazio`);
         return;
       }
-      if (file.size > MAX_FILE_SIZE) {
-        invalid.push(`${file.name}: ultrapassa 100 MB`);
+      const maxFileSize = getMaxFileSize(resolveSelectedType(file));
+      if (file.size > maxFileSize) {
+        const limitMb = Math.floor(maxFileSize / (1024 * 1024));
+        invalid.push(`${file.name}: ultrapassa ${limitMb} MB`);
         return;
       }
       if (queue.some((item) => item.file.name === file.name && item.file.size === file.size)) {

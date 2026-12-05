@@ -9,7 +9,7 @@ values (
   'inaude-album',
   'inaude-album',
   true,
-  104857600,
+  52428800,
   array[
     'image/jpeg',
     'image/png',

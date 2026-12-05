@@ -6,7 +6,7 @@ const readProjectFile = (fileName) =>
   readFile(new URL(`../${fileName}`, import.meta.url), 'utf8');
 
 describe('guest photo upload', () => {
-  it('recognizes mobile HEIC and MOV files even when the browser omits their MIME type', async () => {
+  it('recognizes mobile HEIC and MOV files and enforces measured file-size limits', async () => {
     const script = await readProjectFile('src/js/album.js');
     const uploader = await readProjectFile('src/js/upload.js');
 
@@ -14,6 +14,15 @@ describe('guest photo upload', () => {
     expect(script).toContain("https://wfaldsylhsnssqmsaxmx.supabase.co");
     expect(uploader).toContain("['heic', 'image/heic']");
     expect(uploader).toContain("['mov', 'video/quicktime']");
+    expect(script).toContain('export const MAX_PHOTO_SIZE = 20 * 1024 * 1024');
+    expect(script).toContain('export const MAX_FILE_SIZE = 50 * 1024 * 1024');
+    expect(script).toContain("fileType.startsWith('video/') ? MAX_FILE_SIZE : MAX_PHOTO_SIZE");
+    expect(uploader).toContain('const maxFileSize = getMaxFileSize(resolveSelectedType(file))');
+    expect(script).toContain("import { Upload } from 'tus-js-client'");
+    expect(script).toContain('file.size > 6 * 1024 * 1024');
+    expect(script).toContain('chunkSize: 6 * 1024 * 1024');
+    expect(script).toContain('retryDelays: [0, 3000, 5000, 10000, 20000]');
+    expect(await readProjectFile('supabase/setup.sql')).toContain('52428800');
   });
   it('uses the honoree name Inaude Jr. consistently across public and private pages', async () => {
     const pages = await Promise.all(
@@ -45,7 +54,9 @@ describe('guest photo upload', () => {
     expect(input).toContain('accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,video/mp4,video/quicktime,video/webm"');
     expect(input).toMatch(/\bmultiple\b/);
     expect(input).not.toMatch(/\bcapture\b/);
-    expect(html).toContain('prefira vídeos curtos, de até 30 segundos');
+    expect(html).toContain('Prefira vídeos de até 30 segundos');
+    expect(html).toContain('fotos até 20 MB e vídeos até 50 MB');
+    expect(html).toContain('envio com retomada e tentativas automáticas');
     expect(html).toMatch(/<div[^>]*data-upload-zone[^>]*>[\s\S]*?<button[^>]*data-upload-picker[^>]*type="button"[\s\S]*?<\/button>[\s\S]*?<input[^>]*data-upload-input[\s\S]*?<\/div>/);
     expect(await readProjectFile('src/js/upload.js')).toContain('if (!uploading) fileInput.click()');
   });

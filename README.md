@@ -14,7 +14,7 @@ npm run dev
 O envio e a galeria usam o Supabase Storage. Sem essa configuração, a página não envia arquivos. O carrossel principal mostra fotos ilustrativas, identificadas como prévia; a galeria não apresenta imagens de exemplo como se fossem lembranças reais.
 
 1. Crie um projeto no Supabase.
-2. No SQL Editor do projeto, execute [`supabase/setup.sql`](./supabase/setup.sql). Ele cria o bucket público `inaude-album`, limita cada arquivo a 100 MB e permite listar e enviar arquivos sem conta. Se o bucket já estiver configurado, execute o SQL novamente para habilitar os novos formatos HEIC/HEIF.
+2. No SQL Editor do projeto, execute [`supabase/setup.sql`](./supabase/setup.sql). Ele cria o bucket público `inaude-album`, limita cada arquivo a 50 MB e permite listar e enviar arquivos sem conta. Se o bucket já estiver configurado, execute o SQL novamente para aplicar os limites e formatos aceitos.
 3. Copie `.env.example` para `.env.local` e informe a URL do projeto e a chave publicável/anon do Supabase:
 
    ```dotenv
@@ -24,7 +24,7 @@ O envio e a galeria usam o Supabase Storage. Sem essa configuração, a página 
 
 4. Reinicie o servidor Vite.
 
-O envio aceita até 10 arquivos por vez: JPG, PNG, WebP, GIF, HEIC/HEIF, MP4, MOV e WebM, com até 100 MB por arquivo. Para ajudar a manter o álbum leve, a interface recomenda vídeos curtos, de até 30 segundos; essa duração é uma sugestão, não uma restrição automática. Em celulares, o seletor de fotos e vídeos abre a galeria do dispositivo; não força a abertura da câmera. Após o envio, as lembranças aparecem no carrossel da página inicial e na galeria do álbum. Ao voltar do envio, o carrossel começa pelas lembranças recém-enviadas e depois segue o ciclo contínuo do álbum; quando um vídeo termina, ele fecha sozinho e o carrossel continua do ponto em que parou. Os nomes informados aparecem no álbum. Como o álbum é público e o envio não exige conta, qualquer pessoa com acesso ao site pode ver e enviar lembranças; não coloque uma chave `service_role` no frontend. A tela pede confirmação de autorização antes de enviar.
+O envio aceita até 10 arquivos por vez: JPG, PNG, WebP, GIF, HEIC/HEIF, MP4, MOV e WebM. Cada foto pode ter até 20 MB e cada vídeo até 50 MB. Para ajudar a manter o álbum leve, a interface recomenda vídeos de até 30 segundos; essa duração é uma sugestão, não uma restrição automática. Os arquivos são enviados um por vez para limitar a carga simultânea no celular e na rede. Arquivos acima de 6 MB usam envio retomável TUS, com tentativas automáticas para lidar melhor com oscilações na rede móvel. Em celulares, o seletor de fotos e vídeos abre a galeria do dispositivo; não força a abertura da câmera. Após o envio, as lembranças aparecem no carrossel da página inicial e na galeria do álbum. Ao voltar do envio, o carrossel começa pelas lembranças recém-enviadas e depois segue o ciclo contínuo do álbum; quando um vídeo termina, ele fecha sozinho e o carrossel continua do ponto em que parou. Os nomes informados aparecem no álbum. Como o álbum é público e o envio não exige conta, qualquer pessoa com acesso ao site pode ver e enviar lembranças; não coloque uma chave `service_role` no frontend. A tela pede confirmação de autorização antes de enviar.
 
 ## Moderação privada do álbum
 
