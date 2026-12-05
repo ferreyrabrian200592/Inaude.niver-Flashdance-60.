@@ -2,6 +2,14 @@ import { isAlbumConfigured, listAlbumItems } from './album.js';
 
 const previewSlides = [
   {
+    url: '/convite-60-anos.png',
+    author: 'Convite dos 60 anos',
+    description: 'Escaneie o QR e envie suas fotos e vídeos.',
+    alt: 'Convite dos 60 anos de Inaude Jr.',
+    type: 'image',
+    isPreview: true
+  },
+  {
     url: '/preview-festa-1.jpg',
     author: 'Uma noite especial',
     description: 'Cada detalhe prepara o encontro.',
