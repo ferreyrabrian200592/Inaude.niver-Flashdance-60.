@@ -183,7 +183,7 @@ describe('Netlify deployment', () => {
     expect(qr.length).toBeGreaterThan(0);
   });
 
-  it('builds a separate private moderation page without exposing an admin link publicly', async () => {
+  it('links public pages to the private moderation login without granting access', async () => {
     const config = await readProjectFile('vite.config.js');
     const admin = await readProjectFile('admin.html');
     const publicPages = await Promise.all([
@@ -197,7 +197,9 @@ describe('Netlify deployment', () => {
     expect(admin).toContain('data-admin-password');
     expect(admin).toContain('data-admin-dashboard');
     expect(admin).toContain('noindex, nofollow');
-    publicPages.forEach((html) => expect(html).not.toContain('/admin.html'));
+    publicPages.forEach((html) => {
+      expect(html).toMatch(/<a class="header-link admin-link" href="\/admin\.html">Admin<\/a>/);
+    });
   });
 });
 

@@ -124,6 +124,12 @@ a:focus-visible {
   border-bottom: 1px solid rgb(212 168 87 / 14%);
 }
 
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -168,6 +174,12 @@ a:focus-visible {
   text-decoration: none;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 10px rgba(212, 168, 87, 0.28);
   transition: color 180ms ease;
+}
+
+.admin-link {
+  color: rgb(245 240 232 / 48%);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
 }
 
 .wordmark__name {
