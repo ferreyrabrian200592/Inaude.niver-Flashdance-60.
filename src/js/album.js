@@ -5,10 +5,7 @@ const allowedTypes = new Map([
   ['image/webp', 'webp'],
   ['image/gif', 'gif'],
   ['image/heic', 'heic'],
-  ['image/heif', 'heif'],
-  ['video/mp4', 'mp4'],
-  ['video/quicktime', 'mov'],
-  ['video/webm', 'webm']
+  ['image/heif', 'heif']
 ]);
 
 const defaultSupabaseUrl = 'https://wfaldsylhsnssqmsaxmx.supabase.co';
@@ -16,7 +13,7 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() || defaultSupabase
 const defaultSupabaseKey = 'sb_publishable_nKNqb-Hwuc4c09YE0hTopg_IRaFFojD';
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || defaultSupabaseKey;
 
-export const MAX_FILE_SIZE = 100 * 1024 * 1024;
+export const MAX_FILE_SIZE = 20 * 1024 * 1024;
 export const MAX_FILES = 10;
 const keyLooksConfigured =
   Boolean(supabaseKey) &&
@@ -125,7 +122,7 @@ export const listAlbumItems = async (limit = 200) => {
       return {
         name,
         author: match?.[1] ? formatAuthor(match[1]) : '',
-        type: type.startsWith('video/') ? 'video' : 'photo',
+        type: 'photo',
         url: getPublicUrl(name),
         createdAt: object.created_at ?? ''
       };
@@ -150,7 +147,7 @@ export const uploadAlbumFile = (file, author, onProgress) => {
   const extension = allowedTypes.get(resolvedType);
   if (!extension) return Promise.reject(new Error('Este formato de arquivo não é aceito.'));
   if (!file.size) return Promise.reject(new Error('O arquivo está vazio.'));
-  if (file.size > MAX_FILE_SIZE) return Promise.reject(new Error('O arquivo ultrapassa o limite de 100 MB.'));
+  if (file.size > MAX_FILE_SIZE) return Promise.reject(new Error('A foto ultrapassa o limite de 20 MB.'));
 
   const authorSlug = makeAuthorSlug(author);
   const name = `${Date.now()}-${crypto.randomUUID()}${authorSlug ? `-${authorSlug}` : ''}.${extension}`;
@@ -183,7 +180,7 @@ export const uploadAlbumFile = (file, author, onProgress) => {
       resolve({
         name,
         author: authorSlug ? formatAuthor(authorSlug) : '',
-        type: resolvedType.startsWith('video/') ? 'video' : 'photo',
+        type: 'photo',
         url: getPublicUrl(name),
         createdAt: new Date().toISOString()
       });

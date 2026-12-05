@@ -9,17 +9,14 @@ values (
   'inaude-album',
   'inaude-album',
   true,
-  104857600,
+  20971520,
   array[
     'image/jpeg',
     'image/png',
     'image/webp',
     'image/gif',
     'image/heic',
-    'image/heif',
-    'video/mp4',
-    'video/quicktime',
-    'video/webm'
+    'image/heif'
   ]
 )
 on conflict (id) do update

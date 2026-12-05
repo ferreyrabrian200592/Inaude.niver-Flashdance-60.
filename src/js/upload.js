@@ -6,10 +6,7 @@ const acceptedTypes = new Set([
   'image/webp',
   'image/gif',
   'image/heic',
-  'image/heif',
-  'video/mp4',
-  'video/quicktime',
-  'video/webm'
+  'image/heif'
 ]);
 
 const extensionTypes = new Map([
@@ -19,10 +16,7 @@ const extensionTypes = new Map([
   ['webp', 'image/webp'],
   ['gif', 'image/gif'],
   ['heic', 'image/heic'],
-  ['heif', 'image/heif'],
-  ['mp4', 'video/mp4'],
-  ['mov', 'video/quicktime'],
-  ['webm', 'video/webm']
+  ['heif', 'image/heif']
 ]);
 
 const resolveSelectedType = (file) => {
@@ -83,7 +77,7 @@ const mountUpload = () => {
   };
 
   const renderQueue = () => {
-    uploadLabel.textContent = queue.length ? 'Adicionar mais fotos ou vídeos' : 'Escolher fotos e vídeos';
+    uploadLabel.textContent = queue.length ? 'Adicionar mais fotos' : 'Escolher fotos';
     fileList.replaceChildren();
 
     queue.forEach((item) => {
@@ -96,12 +90,6 @@ const mountUpload = () => {
         preview.className = 'upload-file__preview';
         preview.src = item.previewUrl;
         preview.alt = `Prévia de ${item.file.name}`;
-        row.append(preview);
-      } else {
-        const preview = document.createElement('span');
-        preview.className = 'upload-file__preview upload-file__preview--video';
-        preview.setAttribute('aria-hidden', 'true');
-        preview.textContent = '▶';
         row.append(preview);
       }
 
@@ -135,7 +123,7 @@ const mountUpload = () => {
         if (!queue.length) {
           setStatus(
             isAlbumConfigured
-              ? 'Escolha suas fotos ou vídeos para começar.'
+              ? 'Escolha suas fotos para começar.'
               : 'Álbum ainda não conectado. Seus arquivos não serão enviados.',
             isAlbumConfigured ? '' : 'error'
           );
@@ -168,7 +156,7 @@ const mountUpload = () => {
         return;
       }
       if (file.size > MAX_FILE_SIZE) {
-        invalid.push(`${file.name}: ultrapassa 100 MB`);
+        invalid.push(`${file.name}: ultrapassa 20 MB`);
         return;
       }
       if (queue.some((item) => item.file.name === file.name && item.file.size === file.size)) {
@@ -187,7 +175,7 @@ const mountUpload = () => {
     const validCount = Math.min(incoming.length - invalid.length, availableSlots);
     const acceptedMessage = validCount
       ? `${validCount} arquivo(s) adicionado(s). Confira a prévia antes de enviar.`
-      : 'Escolha suas fotos ou vídeos para começar.';
+      : 'Escolha suas fotos para começar.';
     const configurationMessage = isAlbumConfigured
       ? ''
       : 'Álbum ainda não conectado. Estes arquivos não serão enviados.';
@@ -228,7 +216,7 @@ const mountUpload = () => {
       return;
     }
     if (!queue.length) {
-      setStatus('Adicione pelo menos uma foto ou um vídeo antes de enviar.', 'error');
+      setStatus('Adicione pelo menos uma foto antes de enviar.', 'error');
       return;
     }
 
@@ -294,7 +282,7 @@ const mountUpload = () => {
   });
 
   if (isAlbumConfigured) {
-    setStatus('Escolha suas fotos ou vídeos (JPG, PNG, HEIC/HEIF, MP4, MOV ou WebM) para começar.');
+    setStatus('Escolha suas fotos (JPG, PNG, WebP, GIF ou HEIC/HEIF, até 20 MB cada) para começar.');
   } else {
     setStatus('Álbum ainda não conectado. Nenhum arquivo será enviado.', 'error');
   }
