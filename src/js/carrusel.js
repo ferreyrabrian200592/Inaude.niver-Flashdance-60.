@@ -86,7 +86,8 @@ const createSlide = (item, index) => {
   content.className = 'slide__content';
   const eyebrow = document.createElement('span');
   eyebrow.className = 'slide__eyebrow';
-  eyebrow.textContent = item.isPreview ? 'Prévia ilustrativa' : 'Álbum compartilhado';
+  eyebrow.textContent = item.isPreview ? '' : 'Álbum compartilhado';
+  eyebrow.hidden = item.isPreview;
   if (item.author) {
     const title = document.createElement('h3');
     title.className = 'slide__title';
@@ -101,9 +102,11 @@ const createSlide = (item, index) => {
   const meta = document.createElement('div');
   meta.className = 'slide__meta';
   const mediaType = document.createElement('span');
-  mediaType.textContent = item.isPreview ? 'Imagem ilustrativa' : item.type === 'video' ? 'Vídeo' : 'Foto';
+  mediaType.textContent = item.isPreview ? '' : item.type === 'video' ? 'Vídeo' : 'Foto';
+  mediaType.hidden = item.isPreview;
   const location = document.createElement('span');
-  location.textContent = item.isPreview ? 'Exemplo' : 'Lages, SC';
+  location.textContent = item.isPreview ? '' : 'Lages, SC';
+  location.hidden = item.isPreview;
   meta.append(mediaType, location);
   content.append(text, meta);
   article.append(content);
