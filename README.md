@@ -14,7 +14,7 @@ npm run dev
 O envio e a galeria usam o Supabase Storage. Sem essa configuração, a página não envia arquivos. O carrossel principal mostra fotos ilustrativas, identificadas como prévia; a galeria não apresenta imagens de exemplo como se fossem lembranças reais.
 
 1. Crie um projeto no Supabase.
-2. No SQL Editor do projeto, execute [`supabase/setup.sql`](./supabase/setup.sql). Ele cria o bucket público `inaude-album`, limita cada foto a 20 MB e permite listar e enviar imagens sem conta. Se o bucket já estiver configurado, execute o SQL novamente para aplicar o limite e os formatos de imagem aceitos.
+2. No SQL Editor do projeto, execute [`supabase/setup.sql`](./supabase/setup.sql). Ele cria o bucket público `inaude-album`, limita cada arquivo a 100 MB e permite listar e enviar arquivos sem conta. Se o bucket já estiver configurado, execute o SQL novamente para habilitar os novos formatos HEIC/HEIF.
 3. Copie `.env.example` para `.env.local` e informe a URL do projeto e a chave publicável/anon do Supabase:
 
    ```dotenv
@@ -24,7 +24,7 @@ O envio e a galeria usam o Supabase Storage. Sem essa configuração, a página 
 
 4. Reinicie o servidor Vite.
 
-O envio aceita até 10 fotos por vez, em JPG, PNG, WebP, GIF ou HEIC/HEIF, com limite de 20 MB por foto. Vídeos não são aceitos pelo formulário nem pelo bucket. Em celulares, o seletor abre a galeria do dispositivo; não força a abertura da câmera. Após o envio, as lembranças aparecem no carrossel da página inicial e na galeria do álbum. Ao voltar do envio, o carrossel começa pelas lembranças recém-enviadas e depois segue o ciclo contínuo do álbum. Os nomes informados aparecem no álbum. Como o álbum é público e o envio não exige conta, qualquer pessoa com acesso ao site pode ver e enviar lembranças; não coloque uma chave `service_role` no frontend. A tela pede confirmação de autorização antes de enviar.
+O envio aceita até 10 arquivos por vez: JPG, PNG, WebP, GIF, HEIC/HEIF, MP4, MOV e WebM. Em celulares, o seletor de fotos e vídeos abre a galeria do dispositivo; não força a abertura da câmera. Após o envio, as lembranças aparecem no carrossel da página inicial e na galeria do álbum. Ao voltar do envio, o carrossel começa pelas lembranças recém-enviadas e depois segue o ciclo contínuo do álbum; quando um vídeo termina, ele fecha sozinho e o carrossel continua do ponto em que parou. Os nomes informados aparecem no álbum. Como o álbum é público e o envio não exige conta, qualquer pessoa com acesso ao site pode ver e enviar lembranças; não coloque uma chave `service_role` no frontend. A tela pede confirmação de autorização antes de enviar.
 
 ## Moderação privada do álbum
 

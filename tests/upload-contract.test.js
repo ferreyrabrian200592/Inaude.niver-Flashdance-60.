@@ -6,16 +6,14 @@ const readProjectFile = (fileName) =>
   readFile(new URL(`../${fileName}`, import.meta.url), 'utf8');
 
 describe('guest photo upload', () => {
-  it('recognizes mobile HEIC images and rejects video formats', async () => {
+  it('recognizes mobile HEIC and MOV files even when the browser omits their MIME type', async () => {
     const script = await readProjectFile('src/js/album.js');
     const uploader = await readProjectFile('src/js/upload.js');
 
     expect(script).toContain("extensionTypeMap.get(extension)");
     expect(script).toContain("https://wfaldsylhsnssqmsaxmx.supabase.co");
     expect(uploader).toContain("['heic', 'image/heic']");
-    expect(uploader).not.toMatch(/video\/|['"]mov['"]/);
-    expect(script).not.toMatch(/video\/|['"]mp4['"]|['"]mov['"]|['"]webm['"]/);
-    expect(script).toContain('export const MAX_FILE_SIZE = 20 * 1024 * 1024');
+    expect(uploader).toContain("['mov', 'video/quicktime']");
   });
   it('uses the honoree name Inaude Jr. consistently across public and private pages', async () => {
     const pages = await Promise.all(
@@ -44,8 +42,7 @@ describe('guest photo upload', () => {
     const input = html.match(/<input\s+class="upload-file-input"[\s\S]*?\/>/)?.[0];
 
     expect(input).toBeDefined();
-    expect(input).toContain('accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"');
-    expect(input).not.toMatch(/video\/|\.mp4|\.mov|\.webm/i);
+    expect(input).toContain('accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,video/mp4,video/quicktime,video/webm"');
     expect(input).toMatch(/\bmultiple\b/);
     expect(input).not.toMatch(/\bcapture\b/);
     expect(html).toMatch(/<div[^>]*data-upload-zone[^>]*>[\s\S]*?<button[^>]*data-upload-picker[^>]*type="button"[\s\S]*?<\/button>[\s\S]*?<input[^>]*data-upload-input[\s\S]*?<\/div>/);
@@ -94,17 +91,32 @@ describe('live infinite album carousel', () => {
     expect(styles).toContain('.slide.is-arriving[data-transition="warm"]');
   });
 
-  it('keeps the public album photo-only', async () => {
+  it('opens uploaded album videos in an accessible cinematic player', async () => {
     const html = await readProjectFile('index.html');
-    const gallery = await readProjectFile('galeria.html');
-    const script = await readProjectFile('src/js/galeria.js');
-    const setup = await readProjectFile('supabase/setup.sql');
+    const script = await readProjectFile('src/js/carrusel.js');
+    const styles = await readProjectFile('src/styles/carrusel.css');
 
-    expect(html).not.toMatch(/<video\b|data-cinema-player|vídeos|vídeo/i);
-    expect(gallery).not.toMatch(/data-gallery-filter="video"|vídeos|vídeo/i);
-    expect(script).not.toMatch(/createElement\(['"]video['"]\)|Vídeo/);
-    expect(setup).toContain('20971520');
-    expect(setup).not.toMatch(/video\/(mp4|quicktime|webm)/);
+    expect(html).toMatch(/data-carousel[\s\S]*data-cinema-player/);
+    expect(html).toContain('data-cinema-player');
+    expect(html).toContain('MEMÓRIA DO ÁLBUM');
+    expect(html).toContain('data-cinema-seek');
+    expect(html).toContain('data-cinema-mute');
+    expect(script).toContain("carousel.classList.add('is-cinema-open')");
+    expect(script).toContain("carousel.classList.remove('is-cinema-open')");
+    expect(script).toContain("carouselShell?.classList.add('is-cinema-open')");
+    expect(script).toContain("track.setAttribute('aria-hidden', 'true')");
+    expect(script).toContain('track.inert = true');
+    expect(script).toContain('video, [data-cinema-player]');
+    expect(script).toContain('cinemaVideo.src = video.currentSrc || video.src');
+    expect(script).toContain('cinemaPlayer.hidden = false');
+    expect(script).toContain('cinemaPlayer.hidden = true');
+    expect(script).toContain("event.code === 'Space'");
+    expect(script).toContain('document.hidden || activeVideo');
+    expect(styles).toContain('.cinema-player[hidden]');
+    expect(styles).toContain('.carousel.is-cinema-open .carousel__track');
+    expect(styles).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(`${html}${script}`).not.toMatch(/EN VIVO|AO VIVO/i);
+    expect(styles).toContain('.cinema-player__stage');
   });
 
   it('resumes the carousel in place and shows a newly uploaded batch before looping', async () => {

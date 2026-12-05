@@ -62,7 +62,7 @@
             Sessenta anos de paixão, encontros e momentos que merecem ficar para sempre.
           </p>
           <a class="button button--gold" href="/upload.html">
-            <span>Enviar fotos</span>
+            <span>Enviar fotos e vídeos</span>
           </a>
         </section>
 
@@ -76,15 +76,34 @@
             <p class="carousel-message" data-carousel-message role="status" aria-live="polite">Carregando as lembranças…</p>
             <div class="carousel-empty" data-carousel-empty hidden>
               <span aria-hidden="true">✦</span>
-              <p>As fotos da festa vão aparecer aqui.</p>
+              <p>As fotos e os vídeos da festa vão aparecer aqui.</p>
               <p>Envie a primeira lembrança para começar o álbum.</p>
             </div>
-            <div class="carousel" data-carousel role="region" aria-label="Fotos compartilhadas da festa" hidden>
+            <div class="carousel" data-carousel role="region" aria-label="Fotos e vídeos compartilhados da festa" hidden>
               <div class="carousel__track" data-carousel-track></div>
               <div class="carousel__controls">
                 <button class="carousel__button" type="button" data-carousel-prev aria-label="Anterior">←</button>
                 <button class="carousel__button" type="button" data-carousel-next aria-label="Próximo">→</button>
               </div>
+              <section class="cinema-player" data-cinema-player aria-labelledby="cinema-title" aria-label="Reprodutor de vídeo" hidden>
+                <div class="cinema-player__stage" data-cinema-stage>
+                  <div class="cinema-player__light" aria-hidden="true"></div>
+                  <button class="cinema-player__close" type="button" data-cinema-close aria-label="Fechar vídeo">×</button>
+                  <div class="cinema-player__heading">
+                    <span class="cinema-player__badge"><span aria-hidden="true"></span> MEMÓRIA DO ÁLBUM</span>
+                    <h2 id="cinema-title" data-cinema-title>Uma lembrança da festa</h2>
+                  </div>
+                  <video class="cinema-player__video" data-cinema-video playsinline preload="none" aria-label="Vídeo do álbum"></video>
+                  <div class="cinema-player__controls" aria-label="Controles do vídeo">
+                    <button class="cinema-player__control" type="button" data-cinema-toggle aria-label="Reproduzir vídeo">▶</button>
+                    <span class="cinema-player__time" data-cinema-current>0:00</span>
+                    <input class="cinema-player__seek" data-cinema-seek type="range" min="0" max="1000" value="0" aria-label="Posição do vídeo" />
+                    <span class="cinema-player__time" data-cinema-duration>0:00</span>
+                    <button class="cinema-player__control cinema-player__sound" type="button" data-cinema-mute aria-label="Silenciar vídeo">♫</button>
+                  </div>
+                  <p class="cinema-player__status" data-cinema-status role="status" aria-live="polite"></p>
+                </div>
+              </section>
             </div>
             <div class="carousel__status" data-carousel-status aria-live="polite"></div>
             <p class="carousel__hint" data-carousel-hint>Deslizá con el dedo para descubrir los momentos</p>
@@ -92,8 +111,8 @@
           <div class="carousel-overlay" aria-labelledby="contribute-title">
             <p class="eyebrow">O álbum é nosso</p>
             <h2 id="contribute-title">Compartilhe suas lembranças e vamos criar juntos o álbum desta festa.</h2>
-            <p class="carousel-overlay__description">Adicione uma foto.</p>
-            <a class="button button--silver" href="/upload.html">Enviar fotos</a>
+            <p class="carousel-overlay__description">Adicione uma foto ou vídeo.</p>
+            <a class="button button--silver" href="/upload.html">Enviar fotos e vídeos</a>
           </div>
         </section>
 
