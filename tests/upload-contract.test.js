@@ -45,6 +45,7 @@ describe('guest photo upload', () => {
     expect(input).toContain('accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,video/mp4,video/quicktime,video/webm"');
     expect(input).toMatch(/\bmultiple\b/);
     expect(input).not.toMatch(/\bcapture\b/);
+    expect(html).toContain('prefira vídeos curtos, de até 30 segundos');
     expect(html).toMatch(/<div[^>]*data-upload-zone[^>]*>[\s\S]*?<button[^>]*data-upload-picker[^>]*type="button"[\s\S]*?<\/button>[\s\S]*?<input[^>]*data-upload-input[\s\S]*?<\/div>/);
     expect(await readProjectFile('src/js/upload.js')).toContain('if (!uploading) fileInput.click()');
   });
