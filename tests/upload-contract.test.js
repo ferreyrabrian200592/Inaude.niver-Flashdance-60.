@@ -11,7 +11,7 @@ describe('guest photo upload', () => {
     const uploader = await readProjectFile('src/js/upload.js');
 
     expect(script).toContain("extensionTypeMap.get(extension)");
-    expect(script).toContain("https://kgqztbsasotuhkhlgwqu.supabase.co");
+    expect(script).toContain("https://wfaldsylhsnssqmsaxmx.supabase.co");
     expect(uploader).toContain("['heic', 'image/heic']");
     expect(uploader).toContain("['mov', 'video/quicktime']");
   });
@@ -42,7 +42,7 @@ describe('guest photo upload', () => {
     const input = html.match(/<input\s+class="upload-file-input"[\s\S]*?\/>/)?.[0];
 
     expect(input).toBeDefined();
-    expect(input).toContain('accept="image/*,video/mp4,video/quicktime,video/webm"');
+    expect(input).toContain('accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,video/mp4,video/quicktime,video/webm"');
     expect(input).toMatch(/\bmultiple\b/);
     expect(input).not.toMatch(/\bcapture\b/);
     expect(html).toMatch(/<div[^>]*data-upload-zone[^>]*>[\s\S]*?<button[^>]*data-upload-picker[^>]*type="button"[\s\S]*?<\/button>[\s\S]*?<input[^>]*data-upload-input[\s\S]*?<\/div>/);

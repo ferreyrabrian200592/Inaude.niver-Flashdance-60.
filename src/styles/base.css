@@ -240,6 +240,69 @@ a:focus-visible {
   letter-spacing: 0.18em;
 }
 
+.hero__today {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 1.15rem 0 -0.7rem;
+  padding: 0.48rem 0.82rem;
+  border: 1px solid rgb(212 168 87 / 58%);
+  border-radius: 999px;
+  color: var(--color-cream);
+  background: rgb(75 11 21 / 74%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 24%), 0 0 18px rgb(212 168 87 / 12%);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: todayPulse 2.8s ease-in-out infinite;
+}
+
+.hero__today span {
+  color: var(--color-gold);
+  font-size: 0.72rem;
+  text-shadow: 0 0 12px rgb(212 168 87 / 75%);
+}
+
+.celebration-confetti {
+  position: fixed;
+  z-index: 20;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFall var(--confetti-duration) cubic-bezier(0.12, 0.7, 0.33, 1) var(--confetti-delay) forwards;
+  transform: translate3d(0, -20px, 0) rotate(var(--confetti-rotation));
+}
+
+@keyframes todayPulse {
+  0%, 100% {
+    border-color: rgb(212 168 87 / 58%);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 24%), 0 0 18px rgb(212 168 87 / 12%);
+  }
+  50% {
+    border-color: rgb(255 231 177 / 92%);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 24%), 0 0 28px rgb(212 168 87 / 38%);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(var(--confetti-rotation));
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform:
+      translate3d(var(--confetti-drift), calc(100vh + 40px), 0)
+      rotate(calc(var(--confetti-rotation) + 720deg));
+  }
+}
+
 .hero__shield-wrap {
   position: relative;
   display: flex;

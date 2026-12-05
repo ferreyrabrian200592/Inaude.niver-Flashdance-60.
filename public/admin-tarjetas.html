@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarjetas de administrador | Inaude Jr. 60</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #1a1010;
+        background: #eeeae2;
+        font-family: Arial, sans-serif;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10mm;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 14mm;
+      }
+
+      .card {
+        min-height: 82mm;
+        padding: 12mm 9mm;
+        border: 1.5mm solid #d4a857;
+        border-radius: 3mm;
+        background: #fffdf8;
+        break-inside: avoid;
+      }
+
+      .eyebrow {
+        margin: 0 0 3mm;
+        color: #8b0a1a;
+        font-size: 11pt;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        color: #6b0f1a;
+        font-family: Georgia, serif;
+      }
+
+      h1 {
+        font-size: 24pt;
+      }
+
+      h2 {
+        font-size: 18pt;
+      }
+
+      .field {
+        display: grid;
+        gap: 2mm;
+        margin-top: 5mm;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      .line,
+      .fixed {
+        min-height: 10mm;
+        padding: 2mm;
+        border: 1px solid #7d6c5f;
+        border-radius: 1mm;
+        font-size: 10pt;
+        font-weight: 400;
+        line-height: 1.35;
+      }
+
+      .line {
+        border-width: 0 0 1px;
+        border-radius: 0;
+      }
+
+      .fixed {
+        color: #5f5149;
+        background: #f7f3ec;
+        overflow-wrap: anywhere;
+      }
+
+      .warning {
+        margin: 5mm 0 0;
+        color: #8b0a1a;
+        font-size: 9pt;
+        line-height: 1.35;
+      }
+
+      @media (max-width: 800px) {
+        body {
+          background: #fffdf8;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+          width: 100%;
+          min-height: 0;
+          padding: 16px;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cards">
+      <section class="card">
+        <p class="eyebrow">Tarjeta 1 · Acceso exclusivo</p>
+        <h1>Inaude Jr. 60</h1>
+        <div class="field">
+          <span>Panel de administración</span>
+          <div class="fixed">https://niver-inaude.netlify.app/admin.html</div>
+        </div>
+        <div class="field">
+          <span>E-mail de la administradora</span>
+          <div class="line">&nbsp;</div>
+        </div>
+        <div class="field">
+          <span>Contraseña privada</span>
+          <div class="line">&nbsp;</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">Tarjeta 2 · Protección</p>
+        <h2>Solo el administrador</h2>
+        <div class="field">
+          <span>Página de envío</span>
+          <div class="fixed">https://niver-inaude.netlify.app/upload.html</div>
+        </div>
+        <div class="field">
+          <span>Álbum público</span>
+          <div class="fixed">https://niver-inaude.netlify.app/galeria.html</div>
+        </div>
+        <p class="warning">Solo esta cuenta puede ver, descargar y eliminar archivos desde el panel privado. No se comparte con invitados.</p>
+      </section>
+    </main>
+  </body>
+</html>

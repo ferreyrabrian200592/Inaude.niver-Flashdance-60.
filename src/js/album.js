@@ -11,9 +11,9 @@ const allowedTypes = new Map([
   ['video/webm', 'webm']
 ]);
 
-const defaultSupabaseUrl = 'https://kgqztbsasotuhkhlgwqu.supabase.co';
-const supabaseUrl = defaultSupabaseUrl;
-const defaultSupabaseKey = 'sb_publishable_jHTwD4aqTJOCm2PbY4FITw_0oWNENt8';
+const defaultSupabaseUrl = 'https://wfaldsylhsnssqmsaxmx.supabase.co';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() || defaultSupabaseUrl;
+const defaultSupabaseKey = 'sb_publishable_nKNqb-Hwuc4c09YE0hTopg_IRaFFojD';
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || defaultSupabaseKey;
 
 export const MAX_FILE_SIZE = 100 * 1024 * 1024;

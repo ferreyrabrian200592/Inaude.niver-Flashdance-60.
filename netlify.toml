@@ -3,8 +3,8 @@
   command = "npm run build"
 
 [build.environment]
-  VITE_SUPABASE_URL = "https://kgqztbsasotuhkhlgwqu.supabase.co"
-  VITE_SUPABASE_ANON_KEY = "sb_publishable_jHTwD4aqTJOCm2PbY4FITw_0oWNENt8"
+  VITE_SUPABASE_URL = "https://wfaldsylhsnssqmsaxmx.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "sb_publishable_nKNqb-Hwuc4c09YE0hTopg_IRaFFojD"
 
 [[redirects]]
   from = "/upload"

@@ -294,7 +294,7 @@ const mountUpload = () => {
   });
 
   if (isAlbumConfigured) {
-    setStatus('Escolha suas fotos ou vídeos para começar.');
+    setStatus('Escolha suas fotos ou vídeos (JPG, PNG, HEIC/HEIF, MP4, MOV ou WebM) para começar.');
   } else {
     setStatus('Álbum ainda não conectado. Nenhum arquivo será enviado.', 'error');
   }

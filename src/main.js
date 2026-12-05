@@ -13,3 +13,4 @@ import "./js/upload.js";
 import "./js/galeria.js";
 import "./js/audio.js";
 import "./js/yearCounter.js";
+import "./js/celebration.js";
