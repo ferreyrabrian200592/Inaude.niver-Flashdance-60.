@@ -301,7 +301,9 @@ const mountUpload = () => {
   });
 
   if (isAlbumConfigured) {
-    setStatus('Escolha suas fotos ou vídeos (JPG, PNG, HEIC/HEIF, MP4, MOV ou WebM) para começar.');
+    setStatus(
+      'Fotos: JPG, PNG, WebP, GIF ou HEIC/HEIF, até 20 MB. Vídeos: MP4, MOV ou WebM, até 50 MB; prefira até 30 segundos.'
+    );
   } else {
     setStatus('Álbum ainda não conectado. Nenhum arquivo será enviado.', 'error');
   }
