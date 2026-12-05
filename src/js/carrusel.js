@@ -43,6 +43,7 @@ const previewSlides = [
   }
 ];
 const PHOTO_TRANSITIONS = ['focus', 'silver', 'warm'];
+const formatMemoryCount = (count) => `${count} ${count === 1 ? 'lembrança' : 'lembranças'}`;
 
 const createSlide = (item, index) => {
   const article = document.createElement('article');
@@ -206,7 +207,7 @@ const mountCarousel = async () => {
 
   carousel.hidden = false;
   empty.hidden = true;
-  message.textContent = isPreview ? previewMessage : `${originalSlides.length} lembrança(s) da festa.`;
+  message.textContent = isPreview ? previewMessage : `${formatMemoryCount(originalSlides.length)} da festa.`;
   if (Number.isInteger(uploadedCount) && uploadedCount > 0) {
     message.textContent =
       uploadedCount === 1
@@ -344,7 +345,7 @@ const mountCarousel = async () => {
         latestSlides.every((slide, index) => slide.name === originalSlides[index].name);
       if (unchanged) {
         if (message.dataset.state === 'error') {
-          message.textContent = `${originalSlides.length} lembrança(s) da festa.`;
+          message.textContent = `${formatMemoryCount(originalSlides.length)} da festa.`;
           message.dataset.state = '';
         }
         return;
@@ -379,7 +380,7 @@ const mountCarousel = async () => {
       if (nextButton instanceof HTMLButtonElement) nextButton.hidden = originalSlides.length < 2;
       if (prevButton instanceof HTMLButtonElement) prevButton.hidden = originalSlides.length < 2;
 
-      message.textContent = isPreview ? previewMessage : `${originalSlides.length} lembrança(s) da festa.`;
+      message.textContent = isPreview ? previewMessage : `${formatMemoryCount(originalSlides.length)} da festa.`;
       message.dataset.state = '';
       lastRenderedIndex = -1;
       centerSlide(currentKeyIndex >= 0 ? currentKeyIndex : 0);

@@ -42,6 +42,8 @@ const formatSize = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 };
 
+const formatCount = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
+
 const mountUpload = () => {
   const form = document.querySelector('[data-upload-form]');
   const status = document.querySelector('[data-upload-status]');
@@ -193,7 +195,7 @@ const mountUpload = () => {
     renderQueue();
     const validCount = Math.min(incoming.length - invalid.length, availableSlots);
     const acceptedMessage = validCount
-      ? `${validCount} arquivo(s) adicionado(s). Confira a prévia antes de enviar.`
+      ? `${formatCount(validCount, 'arquivo adicionado', 'arquivos adicionados')}. Confira a prévia antes de enviar.`
       : 'Escolha suas fotos ou vídeos para começar.';
     const configurationMessage = isAlbumConfigured
       ? ''
@@ -294,7 +296,7 @@ const mountUpload = () => {
       return;
     }
     if (completed) {
-      setStatus(`${completed} arquivo(s) enviado(s). Os demais continuam na lista: ${failures.join(' · ')}`, 'error');
+      setStatus(`${formatCount(completed, 'arquivo enviado', 'arquivos enviados')}. Os outros arquivos continuam na lista: ${failures.join(' · ')}`, 'error');
       return;
     }
     setStatus(`Não foi possível enviar os arquivos. ${failures.join(' · ')}`, 'error');
@@ -302,7 +304,7 @@ const mountUpload = () => {
 
   if (isAlbumConfigured) {
     setStatus(
-      'Fotos: JPG, PNG, WebP, GIF ou HEIC/HEIF, até 20 MB. Vídeos: MP4, MOV ou WebM, até 50 MB; prefira até 30 segundos.'
+      'Fotos: JPG, PNG, WebP, GIF ou HEIC/HEIF, de até 20 MB. Vídeos: MP4, MOV ou WebM, de até 50 MB; prefira vídeos de até 30 segundos.'
     );
   } else {
     setStatus('Álbum ainda não conectado. Nenhum arquivo será enviado.', 'error');

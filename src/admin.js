@@ -152,6 +152,8 @@ const showError = (error, fallback) => {
   feedback.dataset.state = 'error';
 };
 
+const formatMemoryCount = (count) => `${count} ${count === 1 ? 'lembrança' : 'lembranças'}`;
+
 const renderFiles = (files, session) => {
   grid.replaceChildren();
   files.forEach((file) => {
@@ -234,7 +236,7 @@ const renderFiles = (files, session) => {
         card.remove();
         const remaining = grid.querySelectorAll('.admin-card').length;
         status.textContent = remaining
-          ? `${remaining} lembrança(s) no álbum.`
+          ? `${formatMemoryCount(remaining)} no álbum.`
           : 'O álbum está esperando pelas primeiras fotos e vídeos da festa.';
         feedback.textContent = 'A lembrança foi removida do álbum.';
         feedback.dataset.state = 'success';
@@ -250,7 +252,7 @@ const renderFiles = (files, session) => {
   });
 
   status.textContent = files.length
-    ? `${files.length} lembrança(s) no álbum. As mais recentes aparecem primeiro.`
+    ? `${formatMemoryCount(files.length)} no álbum. As mais recentes aparecem primeiro.`
     : 'O álbum está esperando pelas primeiras fotos e vídeos da festa.';
 };
 

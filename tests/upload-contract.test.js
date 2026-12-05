@@ -46,6 +46,22 @@ describe('guest photo upload', () => {
     expect(styles).toContain('font-size: 0.68rem');
   });
 
+  it('uses Brazilian Portuguese in the public and printable pages', async () => {
+    const pages = await Promise.all(
+      ['index.html', 'upload.html', 'galeria.html', 'admin.html', 'public/qr.html', 'public/admin-tarjetas.html'].map(readProjectFile)
+    );
+
+    pages.forEach((html) => {
+      expect(html).toContain('<html lang="pt-BR">');
+      expect(html).not.toMatch(/Deslizá|rojo y blanco|y vídeos|Tarjeta 1|Tarjeta 2|Panel de administración|Contraseña|Solo el administrador/);
+    });
+    expect(pages[0]).toContain('Deslize para descobrir as lembranças');
+    expect(pages[0]).toContain('Escudo vermelho e branco');
+    expect(pages[4]).toContain('Código QR para enviar fotos e vídeos ao álbum');
+    expect(pages[5]).toContain('Cartões da administradora');
+    expect(pages[5]).toContain('Somente a administradora');
+  });
+
   it('lets guests choose multiple images without forcing camera capture', async () => {
     const html = await readProjectFile('upload.html');
     const input = html.match(/<input\s+class="upload-file-input"[\s\S]*?\/>/)?.[0];
@@ -55,8 +71,8 @@ describe('guest photo upload', () => {
     expect(input).toMatch(/\bmultiple\b/);
     expect(input).not.toMatch(/\bcapture\b/);
     expect(html).toContain('Prefira vídeos de até 30 segundos');
-    expect(html).toContain('fotos até 20 MB e vídeos até 50 MB');
-    expect(html).toContain('envio com retomada e tentativas automáticas');
+    expect(html).toContain('fotos de até 20 MB e vídeos de até 50 MB');
+    expect(html).toContain('envio em partes e novas tentativas automáticas');
     expect(html).toMatch(/<div[^>]*data-upload-zone[^>]*>[\s\S]*?<button[^>]*data-upload-picker[^>]*type="button"[\s\S]*?<\/button>[\s\S]*?<input[^>]*data-upload-input[\s\S]*?<\/div>/);
     expect(await readProjectFile('src/js/upload.js')).toContain('if (!uploading) fileInput.click()');
   });

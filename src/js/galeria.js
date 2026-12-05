@@ -1,5 +1,7 @@
 import { isAlbumConfigured, listAlbumItems } from './album.js';
 
+const formatMemoryCount = (count) => `${count} ${count === 1 ? 'lembrança' : 'lembranças'}`;
+
 const renderGallery = () => {
   const grid = document.querySelector('[data-gallery-grid]');
   const status = document.querySelector('[data-gallery-status]');
@@ -52,7 +54,7 @@ const renderGallery = () => {
     } else if (!items.length) {
       status.textContent = 'O álbum está esperando pelas primeiras fotos e vídeos da festa.';
     } else {
-      status.textContent = `${galleryItems.length} lembrança(s) compartilhada(s) por todos.`;
+      status.textContent = `${formatMemoryCount(galleryItems.length)} compartilhadas por todos.`;
     }
   };
 
